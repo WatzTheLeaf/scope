@@ -1,0 +1,35 @@
+{
+  "blocks": [
+    { "id": "start",    "type": "ellipse", "content": "Start" },
+    { "id": "input",    "type": "rect",    "content": "Read array A of n integers", "title": "Input" },
+    { "id": "init_i",   "type": "rect",    "content": "i ← 0" },
+    { "id": "outer",    "type": "diamond", "content": "i < n - 1 ?" },
+    { "id": "init_j",   "type": "rect",    "content": "swapped ← false\nj ← 0" },
+    { "id": "inner",    "type": "diamond", "content": "j < n - i - 1 ?" },
+    { "id": "compare",  "type": "diamond", "content": "A[j] > A[j + 1] ?" },
+    { "id": "swap",     "type": "rect",    "content": "Swap A[j] and A[j + 1]\nswapped ← true", "title": "Swap" },
+    { "id": "inc_j",    "type": "rect",    "content": "j ← j + 1" },
+    { "id": "swapped",  "type": "diamond", "content": "swapped ?" },
+    { "id": "inc_i",    "type": "rect",    "content": "i ← i + 1" },
+    { "id": "output",   "type": "rect",    "content": "Print sorted A", "title": "Output" },
+    { "id": "end",      "type": "ellipse", "content": "End" }
+  ],
+  "arrows": [
+    { "from": "start",   "to": "input" },
+    { "from": "input",   "to": "init_i" },
+    { "from": "init_i",  "to": "outer" },
+    { "from": "outer",   "to": "init_j",  "label": "yes" },
+    { "from": "outer",   "to": "output",  "label": "no" },
+    { "from": "init_j",  "to": "inner" },
+    { "from": "inner",   "to": "compare", "label": "yes" },
+    { "from": "inner",   "to": "swapped", "label": "no" },
+    { "from": "compare", "to": "swap",    "label": "yes" },
+    { "from": "compare", "to": "inc_j",   "label": "no" },
+    { "from": "swap",    "to": "inc_j" },
+    { "from": "inc_j",   "to": "inner" },
+    { "from": "swapped", "to": "inc_i",   "label": "yes" },
+    { "from": "swapped", "to": "output",  "label": "no" },
+    { "from": "inc_i",   "to": "outer" },
+    { "from": "output",  "to": "end" }
+  ]
+}

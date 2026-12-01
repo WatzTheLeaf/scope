@@ -1,0 +1,20 @@
+{
+  "blocks": [
+    { "id": "start", "type": "ellipse", "content": "Start" },
+    { "id": "args",  "type": "rect",    "content": "Read arguments a and b", "title": "Input" },
+    { "id": "valid", "type": "diamond", "content": "Both are integers?" },
+    { "id": "sum",   "type": "rect",    "content": "sum ← a + b" },
+    { "id": "print", "type": "rect",    "content": "Print sum", "title": "Output" },
+    { "id": "usage", "type": "rect",    "content": "Print usage: add <a> <b>\nExit with code 1", "title": "Error" },
+    { "id": "end",   "type": "ellipse", "content": "End" }
+  ],
+  "arrows": [
+    { "from": "start", "to": "args" },
+    { "from": "args",  "to": "valid" },
+    { "from": "valid", "to": "sum",   "label": "yes" },
+    { "from": "valid", "to": "usage", "label": "no" },
+    { "from": "sum",   "to": "print" },
+    { "from": "print", "to": "end" },
+    { "from": "usage", "to": "end" }
+  ]
+}
